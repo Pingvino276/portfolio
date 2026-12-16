@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRAFT CUT — Барбершоп у центрі міста | Онлайн-запис</title>
+  <meta name="description" content="Чоловічі стрижки, оформлення бороди та гоління небезпечною бритвою. Швидкий онлайн-запис у два кліки." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="KRAFT CUT на головну">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="3" />
+            <circle cx="6" cy="18" r="3" />
+            <line x1="20" y1="4" x2="8.12" y2="15.88" />
+            <line x1="14.47" y1="14.48" x2="20" y2="20" />
+            <line x1="8.12" y1="8.12" x2="12" y2="12" />
+          </svg>
+        </span>
+        <span class="brand-text">KRAFT CUT</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Головна навігація">
+        <a href="#services">Послуги</a>
+        <a href="#masters">Майстри</a>
+        <a href="#reviews">Відгуки</a>
+        <a href="#booking">Запис</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#booking" class="btn btn-primary btn-sm">Записатися</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#services">Послуги та ціни</a>
+      <a href="#masters">Наші майстри</a>
+      <a href="#reviews">Відгуки клієнтів</a>
+      <a href="#booking" class="btn btn-primary">Записатися онлайн</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Чоловічий барбершоп • Центр міста</p>
+          <h1>Точна форма, чистий фейд і жодного зайвого пафосу</h1>
+          <p class="hero-lead">
+            Стрижки, борода та королівське гоління. Обирай послугу й зручний час — заявка миттєво прийде адміністратору, без дзвінків і довгих переписок.
+          </p>
+          <div class="hero-cta">
+            <a href="#booking" class="btn btn-primary">Обрати час зараз</a>
+            <a href="#services" class="btn btn-ghost">Дивитися прайс</a>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>4.9 / 5</dt>
+              <dd>Оцінка на Google Картах</dd>
+            </div>
+            <div>
+              <dt>45 хв</dt>
+              <dd>Середній час стрижки</dd>
+            </div>
+            <div>
+              <dt>10:00 – 21:00</dt>
+              <dd>Працюємо без вихідних</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-card" aria-label="Швидке вікно запису">
+          <div class="hero-card-badge">Вільні слоти на сьогодні</div>
+          <h2>Найближчий вільний час</h2>
+          <ul class="slot-list">
+            <li>
+              <button type="button" class="slot-pick" data-service="Чоловіча стрижка" data-time="16:30">
+                <span>16:30</span>
+                <span>Чоловіча стрижка • 600 грн</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="slot-pick" data-service="Стрижка + Борода" data-time="18:00">
+                <span>18:00</span>
+                <span>Стрижка + Борода • 950 грн</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="slot-pick" data-service="Оформлення бороди" data-time="19:15">
+                <span>19:15</span>
+                <span>Оформлення бороди • 450 грн</span>
+              </button>
+            </li>
+          </ul>
+          <p class="slot-note">Натисни на час, щоб одразу підставити його у форму нижче.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Прайс-лист</p>
+          <h2>Послуги та вартість</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-top">
+              <h3>Чоловіча стрижка</h3>
+              <span class="price">600 грн</span>
+            </div>
+            <p>Консультація за формою голови, миття, стрижка ножицями або машинкою, укладка.</p>
+            <div class="service-meta">
+              <span>50 хв</span>
+              <button type="button" class="text-btn select-service" data-service="Чоловіча стрижка">Обрати →</button>
+            </div>
+          </article>
+
+          <article class="service-card service-featured">
+            <div class="service-top">
+              <h3>Стрижка + Борода</h3>
+              <span class="price">950 грн</span>
+            </div>
+            <p>Повний комплекс: стрижка, моделювання бороди, розпарювання та гоління контурів.</p>
+            <div class="service-meta">
+              <span>80 хв</span>
+              <button type="button" class="text-btn select-service" data-service="Стрижка + Борода">Обрати →</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <h3>Оформлення бороди</h3>
+              <span class="price">450 грн</span>
+            </div>
+            <p>Чіткі лінії шейвером і небезпечним лезом, догляд олією та бальзамом.</p>
+            <div class="service-meta">
+              <span>35 хв</span>
+              <button type="button" class="text-btn select-service" data-service="Оформлення бороди">Обрати →</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <h3>Стрижка машинкою (1-2 насадки)</h3>
+              <span class="price">400 грн</span>
+            </div>
+            <p>Швидка й акуратна стрижка без складних переходів із миттям голови.</p>
+            <div class="service-meta">
+              <span>30 хв</span>
+              <button type="button" class="text-btn select-service" data-service="Стрижка машинкою">Обрати →</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <h3>Королівське гоління</h3>
+              <span class="price">500 грн</span>
+            </div>
+            <p>Гарячий рушник, піна на натуральних оліях, чисте гоління та заспокійливий крем.</p>
+            <div class="service-meta">
+              <span>40 хв</span>
+              <button type="button" class="text-btn select-service" data-service="Королівське гоління">Обрати →</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <h3>Батько + Син</h3>
+              <span class="price">1 050 грн</span>
+            </div>
+            <p>Дві стрижки в один час або поспіль зі знижкою на сімейний візит.</p>
+            <div class="service-meta">
+              <span>90 хв</span>
+              <button type="button" class="text-btn select-service" data-service="Батько + Син">Обрати →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="masters">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Команда</p>
+          <h2>Майстри, до яких повертаються</h2>
+        </div>
+
+        <div class="masters-grid">
+          <article class="master-card">
+            <div class="master-avatar" aria-hidden="true">АР</div>
+            <h3>Артем Руденко</h3>
+            <p class="master-role">Старший барбер • 6 років досвіду</p>
+            <p class="master-desc">Спеціалізується на класичних стрижках ножицями та роботі з густою бородою.</p>
+            <button type="button" class="btn btn-ghost btn-sm select-master" data-master="Артем Руденко">Записатися до Артема</button>
+          </article>
+
+          <article class="master-card">
+            <div class="master-avatar" aria-hidden="true">ДК</div>
+            <h3>Денис Коваль</h3>
+            <p class="master-role">Топ-барбер • 4 роки досвіду</p>
+            <p class="master-desc">Чіткий скін-фейд, кропи та сучасні текстурні стрижки з легкою укладкою.</p>
+            <button type="button" class="btn btn-ghost btn-sm select-master" data-master="Денис Коваль">Записатися до Дениса</button>
+          </article>
+
+          <article class="master-card">
+            <div class="master-avatar" aria-hidden="true">МС</div>
+            <h3>Максим Савчук</h3>
+            <p class="master-role">Барбер • 3 роки досвіду</p>
+            <p class="master-desc">Акуратні переходи, швидке оформлення бороди та гоління гарячим рушником.</p>
+            <button type="button" class="btn btn-ghost btn-sm select-master" data-master="Максим Савчук">Записатися до Максима</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Відгуки</p>
+          <h2>Що пишуть постійні клієнти</h2>
+        </div>
+        <div class="reviews-grid">
+          <blockquote class="review-card">
+            <p>«Записався прямо з телефону по дорозі з роботи. Жодних дзвінків, через 5 хвилин підтвердили час у Telegram. Підстригли ідеально».</p>
+            <footer>— Олексій М., клієнт 2 роки</footer>
+          </blockquote>
+          <blockquote class="review-card">
+            <p>«Ходжу до Дениса на комплекс стрижка + борода. Завжди рівний фейд, і форма тримається нормально навіть через 3 тижні».</p>
+            <footer>— Сергій В., постійний гість</footer>
+          </blockquote>
+          <blockquote class="review-card">
+            <p>«Спокійне місце без зайвого шуму. Хороша кава, точний запис по хвилинах і адекватні ціни».</p>
+            <footer>— Дмитро П., Житомир</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking-section" id="booking">
+      <div class="container booking-grid">
+        <div class="booking-info">
+          <p class="eyebrow">Онлайн-запис</p>
+          <h2>Залиш заявку за 30 секунд</h2>
+          <p>Обери послугу, зручний час та залиш номер телефону. Повідомлення одразу прилетить адміністратору в Telegram для підтвердження.</p>
+
+          <ul class="contact-list">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>вул. Київська, 48 (біля центру)</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span>Щодня з 10:00 до 21:00</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>+38 (098) 000-00-00</span>
+            </li>
+          </ul>
+        </div>
+
+        <form class="booking-form" id="bookingForm" novalidate>
+          <div class="form-row">
+            <label for="clientName">Ваше ім'я</label>
+            <input id="clientName" name="clientName" type="text" placeholder="Наприклад, Олександр" required />
+          </div>
+
+          <div class="form-row">
+            <label for="clientPhone">Телефон або Telegram</label>
+            <input id="clientPhone" name="clientPhone" type="tel" placeholder="+38 (0__) ___-__-__" required />
+          </div>
+
+          <div class="form-split">
+            <div class="form-row">
+              <label for="serviceSelect">Послуга</label>
+              <select id="serviceSelect" name="serviceSelect">
+                <option value="Чоловіча стрижка">Чоловіча стрижка (600 грн)</option>
+                <option value="Стрижка + Борода">Стрижка + Борода (950 грн)</option>
+                <option value="Оформлення бороди">Оформлення бороди (450 грн)</option>
+                <option value="Стрижка машинкою">Стрижка машинкою (400 грн)</option>
+                <option value="Королівське гоління">Королівське гоління (500 грн)</option>
+                <option value="Батько + Син">Батько + Син (1 050 грн)</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="masterSelect">Майстер</label>
+              <select id="masterSelect" name="masterSelect">
+                <option value="Будь-який вільний майстер">Будь-який вільний</option>
+                <option value="Артем Руденко">Артем Руденко</option>
+                <option value="Денис Коваль">Денис Коваль</option>
+                <option value="Максим Савчук">Максим Савчук</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-split">
+            <div class="form-row">
+              <label for="visitDate">Бажана дата</label>
+              <input id="visitDate" name="visitDate" type="date" required />
+            </div>
+
+            <div class="form-row">
+              <label for="visitTime">Зручний час</label>
+              <select id="visitTime" name="visitTime">
+                <option value="10:30">10:30</option>
+                <option value="12:00">12:00</option>
+                <option value="14:00">14:00</option>
+                <option value="16:30">16:30</option>
+                <option value="18:00">18:00</option>
+                <option value="19:15">19:15</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Записатися онлайн</button>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <div class="telegram-preview" id="telegramPreview" hidden aria-live="polite">
+            <div class="preview-header">
+              <span class="preview-dot"></span>
+              <strong id="previewTitle">Заявку відправлено в Telegram</strong>
+            </div>
+            <pre id="previewBody"></pre>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 KRAFT CUT. Демо-проєкт лендінгу з онлайн-записом у Telegram.</p>
+      <a href="#top">Догори ↑</a>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

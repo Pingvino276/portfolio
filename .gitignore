@@ -1,0 +1,7 @@
+bookflow-bot/.env
+bookflow-bot/.venv/
+bookflow-bot/*.db
+bookflow-bot/__pycache__/
+*.mp4
+*.webm
+leads-*.md
