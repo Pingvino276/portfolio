@@ -3,6 +3,7 @@
   const mobileDrawer = document.getElementById("mobileDrawer");
   const totalPriceEl = document.getElementById("totalPrice");
   const totalHoursEl = document.getElementById("totalHours");
+  const stickyTotalEl = document.getElementById("stickyTotal");
   const selectedList = document.getElementById("selectedList");
   const stoForm = document.getElementById("stoForm");
   const stoError = document.getElementById("stoError");
@@ -24,6 +25,27 @@
     });
   });
 
+  // Scroll-triggered stagger reveal with reduced-motion support
+  const revealItems = document.querySelectorAll(".reveal-item");
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced || !("IntersectionObserver" in window)) {
+    revealItems.forEach((el) => el.classList.add("is-visible"));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            entry.target.style.transitionDelay = `${Math.min(idx * 60, 240)}ms`;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealItems.forEach((el) => observer.observe(el));
+  }
+
   function roundTo50(num) {
     return Math.round(num / 50) * 50;
   }
@@ -36,6 +58,7 @@
     const carRadio = document.querySelector('input[name="carClass"]:checked');
     const coeff = Number(carRadio.dataset.coeff);
     const carLabel = carRadio.dataset.label;
+    const visitSlot = document.querySelector('input[name="visitSlot"]:checked').value;
 
     const works = Array.from(document.querySelectorAll('input[name="work"]:checked')).map((el) => ({
       label: el.dataset.label,
@@ -46,18 +69,20 @@
     const total = works.reduce((sum, w) => sum + w.price, 0);
     const hours = works.reduce((sum, w) => sum + w.hours, 0);
 
-    return { carLabel, works, total, hours };
+    return { carLabel, visitSlot, works, total, hours };
   }
 
   function render() {
     const state = getState();
-    totalPriceEl.textContent = state.total > 0 ? `від ${formatUAH(state.total)}` : "0 грн (оберіть послугу)";
+    const priceText = state.total > 0 ? `від ${formatUAH(state.total)}` : "0 грн";
+    totalPriceEl.textContent = state.total > 0 ? priceText : "0 грн (оберіть послугу)";
+    stickyTotalEl.textContent = priceText;
     totalHoursEl.textContent = state.hours > 0 ? `~${state.hours} год` : "за запитом";
 
     selectedList.innerHTML = "";
     if (state.works.length === 0) {
       const li = document.createElement("li");
-      li.textContent = "Оберіть хоча б один пункт зліва";
+      li.textContent = "Оберіть хоча б одну послугу зліва";
       selectedList.appendChild(li);
       return;
     }
@@ -67,6 +92,7 @@
       const span = document.createElement("span");
       span.textContent = item.label;
       const strong = document.createElement("strong");
+      strong.className = "mono";
       strong.textContent = `від ${formatUAH(item.price)}`;
       li.appendChild(span);
       li.appendChild(strong);
@@ -74,20 +100,41 @@
     });
   }
 
+  // Category filtering inside calculator
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const workCards = document.querySelectorAll(".work-card");
+
+  function setCategoryFilter(filter) {
+    tabBtns.forEach((b) => {
+      const active = b.dataset.filter === filter;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+    workCards.forEach((card) => {
+      card.hidden = filter !== "all" && card.dataset.category !== filter;
+    });
+  }
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => setCategoryFilter(btn.dataset.filter));
+  });
+
+  // Hero quick picks
   document.querySelectorAll(".quick-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const workVal = btn.dataset.work;
+      setCategoryFilter("all");
       const checkbox = document.querySelector(`input[name="work"][value="${workVal}"]`);
       if (checkbox) {
         checkbox.checked = true;
         render();
       }
-      document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
-      document.getElementById("carModel").focus();
+      document.getElementById("calculator").scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
+      document.getElementById("carModel").focus({ preventScroll: true });
     });
   });
 
-  document.querySelectorAll('input[name="carClass"], input[name="work"]').forEach((input) => {
+  document.querySelectorAll('input[name="carClass"], input[name="work"], input[name="visitSlot"]').forEach((input) => {
     input.addEventListener("change", render);
   });
 
@@ -130,6 +177,7 @@
     if (carModel.length < 3) {
       stoError.textContent = "Вкажіть марку та модель авто.";
       stoError.hidden = false;
+      document.getElementById("carModel").focus();
       return;
     }
 
@@ -141,10 +189,11 @@
 
     const worksSummary = state.works.map((w) => `- ${w.label}`).join("\n");
     const lines = [
-      `Нова заявка на СТО — ${(window.STO_CONFIG && window.STO_CONFIG.serviceName) || "AutoPoint"}`,
+      `Нова заявка на СТО — ${(window.STO_CONFIG && window.STO_CONFIG.serviceName) || "AutoPoint СТО"}`,
       `Клієнт: ${name}`,
       `Контакт: ${phone}`,
       `Авто: ${carModel} (${state.carLabel})`,
+      `Час візиту: ${state.visitSlot}`,
       `Роботи:\n${worksSummary}`,
       `Орієнтовна сума: від ${formatUAH(state.total)}`
     ];
