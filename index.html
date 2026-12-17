@@ -4,117 +4,228 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Владислав Гриценко — Сайти, калькулятори та Telegram-боти</title>
+  <meta name="description" content="Портфоліо веб-проєктів та Telegram-ботів для малого бізнесу: лендінги, калькулятори вартості та онлайн-запис у Telegram." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
+      --bg: #0b1120;
+      --card: #131c31;
+      --border: #25334d;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --success: #22c55e;
+      --font-sans: "Manrope", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Manrope", system-ui, sans-serif;
-      background: var(--bg);
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 80% 0%, rgba(245, 158, 11, 0.08), transparent 45%), var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding: 40px 20px;
+      padding: 48px 20px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
     .wrap {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
     }
-    .eyebrow {
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin: 0 0 8px;
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
     }
     h1 {
       margin: 0 0 12px;
-      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
       line-height: 1.15;
     }
     .lead {
-      margin: 0 0 32px;
+      margin: 0 0 34px;
       color: var(--muted);
       max-width: 640px;
+      font-size: 1.02rem;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
     .card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 20px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      transform: translateY(-2px);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card-icon {
+      color: var(--muted);
+      display: inline-flex;
     }
     .card h2 {
       margin: 0 0 8px;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
+      font-weight: 800;
     }
     .card p {
-      margin: 0 0 18px;
+      margin: 0;
       font-size: 0.92rem;
       color: var(--muted);
     }
     .btn {
-      display: inline-block;
-      text-align: center;
-      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
       padding: 11px 16px;
       border-radius: 10px;
+      text-decoration: none;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       background: var(--accent);
-      color: #0f172a;
+      color: #0b1120;
+      transition: background-color 0.2s ease;
     }
-    .btn:hover { filter: brightness(1.08); }
+    .btn:hover { background: var(--accent-hover); }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .btn { transition: none !important; }
+      .card:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <p class="eyebrow">Портфоліо • Веб-розробка та боти</p>
+    <div class="status-pill">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Портфоліо • Сайти, калькулятори та Telegram-боти</span>
+    </div>
     <h1>Владислав Гриценко</h1>
-    <p class="lead">Сайти з формою запису, інтерактивні калькулятори вартості та Telegram-боти для малого бізнесу. Живі демо-приклади:</p>
+    <p class="lead">
+      Розробляю швидкі сторінки з онлайн-записом, калькулятори вартості та Telegram-ботів для локального бізнесу. Живі демо-приклади:
+    </p>
     <div class="grid">
       <article class="card">
         <div>
+          <div class="card-top">
+            <span class="tag">Барбершоп • Лендінг</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="3" />
+                <circle cx="6" cy="18" r="3" />
+                <line x1="20" y1="4" x2="8.12" y2="15.88" />
+                <line x1="14.47" y1="14.48" x2="20" y2="20" />
+                <line x1="8.12" y1="8.12" x2="12" y2="12" />
+              </svg>
+            </span>
+          </div>
           <h2>KRAFT CUT</h2>
-          <p>Адаптивний лендінг для барбершопу в темному стилі з вибором майстра, слотів часу та відправкою заявки в Telegram.</p>
+          <p>Адаптивний лендінг у темному стилі з фільтром послуг, вибором майстра, слотів часу та відправкою заявки в Telegram.</p>
         </div>
         <a class="btn" href="./kraft-cut/">Відкрити сайт →</a>
       </article>
+
       <article class="card">
         <div>
-          <h2>RemontCalc</h2>
-          <p>Онлайн-калькулятор вартості ремонту квартир: миттєвий розрахунок бюджету за параметрами + заявка в Telegram.</p>
-        </div>
-        <a class="btn" href="./remont-calc/">Відкрити калькулятор →</a>
-      </article>
-      <article class="card">
-        <div>
+          <div class="card-top">
+            <span class="tag">Автосервіс • СТО</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+            </span>
+          </div>
           <h2>AutoPoint (СТО)</h2>
-          <p>Сайт автосервісу з калькулятором ТО, діагностики та ходової: клієнт обирає клас авто й роботи, а заявка падає в Telegram.</p>
+          <p>Сайт автосервісу з калькулятором ТО, ходової та АКПП/кардана, вибором класу авто і миттєвим записом у Telegram.</p>
         </div>
         <a class="btn" href="./sto-service/">Відкрити сайт СТО →</a>
       </article>
+
       <article class="card">
         <div>
-          <h2>BookFlow (Telegram-бот)</h2>
-          <p>Бот на Python для запису клієнтів на послуги: вибір дати й часу, сповіщення адміну з кнопками та статистика.</p>
+          <div class="card-top">
+            <span class="tag">Ремонт • Калькулятор</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2" />
+                <line x1="8" y1="6" x2="16" y2="6" />
+                <line x1="8" y1="11" x2="10" y2="11" />
+                <line x1="14" y1="11" x2="16" y2="11" />
+                <line x1="8" y1="16" x2="10" y2="16" />
+                <line x1="14" y1="16" x2="16" y2="16" />
+              </svg>
+            </span>
+          </div>
+          <h2>RemontCalc</h2>
+          <p>Інтерактивний калькулятор вартості ремонту квартир: вибір площі та параметрів, прорахунок терміну і заявка в Telegram.</p>
+        </div>
+        <a class="btn" href="./remont-calc/">Відкрити калькулятор →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="tag">Python • Telegram-бот</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </span>
+          </div>
+          <h2>BookFlow</h2>
+          <p>Telegram-бот для запису клієнтів на послуги: вільні слоти з бази, підтвердження адміном в один клік та статистика.</p>
         </div>
         <a class="btn" href="https://t.me/bookflow_demo_ua_bot" target="_blank" rel="noopener">Відкрити в Telegram →</a>
       </article>

@@ -2,6 +2,7 @@
   const areaInput = document.getElementById("areaInput");
   const areaRange = document.getElementById("areaRange");
   const priceRangeEl = document.getElementById("priceRange");
+  const stickyRangeEl = document.getElementById("stickyRange");
   const durationTextEl = document.getElementById("durationText");
   const breakdownList = document.getElementById("breakdownList");
   const leadForm = document.getElementById("leadForm");
@@ -10,12 +11,34 @@
   const tgBox = document.getElementById("tgBox");
   const tgBoxTitle = document.getElementById("tgBoxTitle");
   const tgBoxBody = document.getElementById("tgBoxBody");
+  const presetBtns = document.querySelectorAll(".preset-btn");
 
   const TIERS = {
     cosmetic: { label: "Косметичний ремонт", rate: 3400, weeksPer40Sqm: 3 },
     capital: { label: "Капітальний ремонт", rate: 5800, weeksPer40Sqm: 6 },
     turnkey: { label: "Ремонт під ключ", rate: 8200, weeksPer40Sqm: 9 }
   };
+
+  // Scroll reveal
+  const revealItems = document.querySelectorAll(".reveal-item");
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced || !("IntersectionObserver" in window)) {
+    revealItems.forEach((el) => el.classList.add("is-visible"));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            entry.target.style.transitionDelay = `${Math.min(idx * 60, 240)}ms`;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealItems.forEach((el) => observer.observe(el));
+  }
 
   function formatUAH(amount) {
     return `${Math.round(amount).toLocaleString("uk-UA")} грн`;
@@ -25,6 +48,12 @@
     const num = Number(value);
     if (Number.isNaN(num)) return 54;
     return Math.min(200, Math.max(20, Math.round(num)));
+  }
+
+  function syncPresets(area) {
+    presetBtns.forEach((btn) => {
+      btn.classList.toggle("is-active", Number(btn.dataset.area) === area);
+    });
   }
 
   function getCalculation() {
@@ -72,8 +101,11 @@
 
   function render() {
     const calc = getCalculation();
-    priceRangeEl.textContent = `${Math.round(calc.minTotal).toLocaleString("uk-UA")} – ${formatUAH(calc.maxTotal)}`;
+    const rangeText = `${Math.round(calc.minTotal).toLocaleString("uk-UA")} – ${formatUAH(calc.maxTotal)}`;
+    priceRangeEl.textContent = rangeText;
+    stickyRangeEl.textContent = rangeText;
     durationTextEl.textContent = `${calc.minWeeks} – ${calc.maxWeeks} тижнів`;
+    syncPresets(calc.area);
 
     const items = [
       { name: `${calc.tierLabel} (${calc.area} м²)`, val: formatUAH(calc.baseWork) }
@@ -95,12 +127,22 @@
       const span = document.createElement("span");
       span.textContent = item.name;
       const strong = document.createElement("strong");
+      strong.className = "mono";
       strong.textContent = item.val;
       li.appendChild(span);
       li.appendChild(strong);
       breakdownList.appendChild(li);
     });
   }
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const val = clampArea(btn.dataset.area);
+      areaInput.value = String(val);
+      areaRange.value = String(val);
+      render();
+    });
+  });
 
   areaRange.addEventListener("input", () => {
     areaInput.value = areaRange.value;
@@ -152,12 +194,14 @@
     if (name.length < 2) {
       leadError.textContent = "Вкажіть ваше ім'я.";
       leadError.hidden = false;
+      document.getElementById("leadName").focus();
       return;
     }
 
     if (phone.length < 6) {
       leadError.textContent = "Вкажіть номер телефону або @username у Telegram.";
       leadError.hidden = false;
+      document.getElementById("leadPhone").focus();
       return;
     }
 

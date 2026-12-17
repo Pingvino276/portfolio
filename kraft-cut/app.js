@@ -6,18 +6,48 @@
   const masterSelect = document.getElementById("masterSelect");
   const visitDate = document.getElementById("visitDate");
   const visitTime = document.getElementById("visitTime");
+  const summaryService = document.getElementById("summaryService");
+  const summaryTime = document.getElementById("summaryTime");
+  const stickyService = document.getElementById("stickyService");
+  const stickyTime = document.getElementById("stickyTime");
   const formError = document.getElementById("formError");
   const telegramPreview = document.getElementById("telegramPreview");
   const previewTitle = document.getElementById("previewTitle");
   const previewBody = document.getElementById("previewBody");
   const submitBtn = document.getElementById("submitBtn");
 
-  // Мінімальна дата — сьогодні
   const today = new Date().toISOString().split("T")[0];
   visitDate.value = today;
   visitDate.min = today;
 
-  // Мобільне меню
+  // Scroll reveal
+  const revealItems = document.querySelectorAll(".reveal-item");
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced || !("IntersectionObserver" in window)) {
+    revealItems.forEach((el) => el.classList.add("is-visible"));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            entry.target.style.transitionDelay = `${Math.min(idx * 60, 240)}ms`;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealItems.forEach((el) => observer.observe(el));
+  }
+
+  function syncSummary() {
+    summaryService.textContent = serviceSelect.value;
+    summaryTime.textContent = `${visitDate.value} • ${visitTime.value}`;
+    stickyService.textContent = serviceSelect.value;
+    stickyTime.textContent = `${visitDate.value === today ? "Сьогодні" : visitDate.value} • ${visitTime.value}`;
+  }
+
   menuToggle.addEventListener("click", () => {
     const isOpen = !mobileNav.hidden;
     mobileNav.hidden = isOpen;
@@ -31,36 +61,58 @@
     });
   });
 
+  // Service category tabs
+  const filterTabs = document.querySelectorAll(".filter-tab");
+  const serviceCards = document.querySelectorAll(".service-card");
+
+  filterTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const cat = tab.dataset.cat;
+      filterTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      serviceCards.forEach((card) => {
+        card.hidden = cat !== "all" && card.dataset.cat !== cat;
+      });
+    });
+  });
+
   function scrollToBooking() {
-    document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("booking").scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
   }
 
-  // Швидкий вибір слота з першого екрана
   document.querySelectorAll(".slot-pick").forEach((btn) => {
     btn.addEventListener("click", () => {
       serviceSelect.value = btn.dataset.service;
       visitTime.value = btn.dataset.time;
       visitDate.value = today;
+      syncSummary();
       scrollToBooking();
-      document.getElementById("clientName").focus();
+      document.getElementById("clientName").focus({ preventScroll: true });
     });
   });
 
-  // Вибір послуги з картки прайсу
   document.querySelectorAll(".select-service").forEach((btn) => {
     btn.addEventListener("click", () => {
       serviceSelect.value = btn.dataset.service;
+      syncSummary();
       scrollToBooking();
     });
   });
 
-  // Вибір майстра з картки команди
   document.querySelectorAll(".select-master").forEach((btn) => {
     btn.addEventListener("click", () => {
       masterSelect.value = btn.dataset.master;
+      syncSummary();
       scrollToBooking();
     });
   });
+
+  serviceSelect.addEventListener("change", syncSummary);
+  visitDate.addEventListener("change", syncSummary);
+  visitTime.addEventListener("change", syncSummary);
 
   async function sendToTelegram(text) {
     const cfg = window.APP_CONFIG || {};
@@ -95,12 +147,14 @@
     if (name.length < 2) {
       formError.textContent = "Вкажіть ваше ім'я (мінімум 2 символи).";
       formError.hidden = false;
+      document.getElementById("clientName").focus();
       return;
     }
 
     if (phone.length < 6) {
       formError.textContent = "Вкажіть номер телефону або @username у Telegram для зв'язку.";
       formError.hidden = false;
+      document.getElementById("clientPhone").focus();
       return;
     }
 
@@ -126,6 +180,7 @@
       telegramPreview.hidden = false;
       form.reset();
       visitDate.value = today;
+      syncSummary();
     } catch (err) {
       formError.textContent = err.message || "Помилка відправки. Спробуйте ще раз.";
       formError.hidden = false;
@@ -134,4 +189,6 @@
       submitBtn.textContent = "Записатися онлайн";
     }
   });
+
+  syncSummary();
 })();

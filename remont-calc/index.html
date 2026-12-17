@@ -7,15 +7,17 @@
   <meta name="description" content="Миттєвий розрахунок орієнтовного бюджету та термінів ремонту квартири за параметрами з відправкою кошторису в Telegram." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
+  <a href="#calculator" class="skip-link">Перейти до калькулятора</a>
+
+  <header class="topbar" id="top">
     <div class="container topbar-inner">
-      <div class="logo">
+      <a href="#top" class="logo">
         <span class="logo-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="2" width="16" height="20" rx="2" />
             <line x1="8" y1="6" x2="16" y2="6" />
             <line x1="8" y1="11" x2="10" y2="11" />
@@ -25,172 +27,233 @@
           </svg>
         </span>
         <span>RemontCalc</span>
-      </div>
-      <span class="topbar-note">Розрахунок за 1 хвилину • Без дзвінків</span>
+      </a>
+      <nav class="top-nav" aria-label="Навігація">
+        <a href="#calculator">Калькулятор</a>
+        <a href="#process">Етапи робіт</a>
+      </nav>
+      <a href="#leadForm" class="btn-top">Отримати кошторис</a>
     </div>
   </header>
 
-  <main class="main-wrap">
-    <div class="container">
-      <section class="intro">
-        <p class="eyebrow">Калькулятор ремонту</p>
-        <h1>Дізнайтеся бюджет ремонту квартири до початку робіт</h1>
-        <p class="intro-sub">
-          Оберіть площу, тип об'єкта та додаткові роботи — калькулятор одразу порахує орієнтовну вартість робіт і термін, а готову заявку надішле майстру в Telegram.
-        </p>
-      </section>
-
-      <div class="calc-layout">
-        <section class="controls-card" aria-label="Параметри ремонту">
-          <div class="control-group">
-            <div class="group-head">
-              <label for="areaInput">1. Площа квартири (м²)</label>
-              <div class="area-badge">
-                <input id="areaInput" type="number" min="20" max="200" value="54" aria-label="Площа в квадратних метрах" />
-                <span>м²</span>
-              </div>
-            </div>
-            <input id="areaRange" type="range" min="20" max="200" step="1" value="54" aria-label="Повзунок площі" />
-            <div class="range-marks">
-              <span>20 м²</span>
-              <span>80 м²</span>
-              <span>140 м²</span>
-              <span>200 м²</span>
-            </div>
-          </div>
-
-          <div class="control-group">
-            <span class="group-label">2. Тип об'єкта</span>
-            <div class="seg-grid seg-2" role="radiogroup" aria-label="Тип об'єкта">
-              <label class="choice-card">
-                <input type="radio" name="propertyType" value="newbuild" checked />
-                <span class="choice-title">Новобудова</span>
-                <span class="choice-sub">Чорнова або після забудовника</span>
-              </label>
-              <label class="choice-card">
-                <input type="radio" name="propertyType" value="secondary" />
-                <span class="choice-title">Вторинне житло</span>
-                <span class="choice-sub">Старий фонд, потрібна підготовка</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="control-group">
-            <span class="group-label">3. Формат ремонту</span>
-            <div class="seg-grid seg-3" role="radiogroup" aria-label="Формат ремонту">
-              <label class="choice-card">
-                <input type="radio" name="tier" value="cosmetic" />
-                <span class="choice-title">Косметичний</span>
-                <span class="choice-sub">від 3 400 грн/м²</span>
-              </label>
-              <label class="choice-card">
-                <input type="radio" name="tier" value="capital" checked />
-                <span class="choice-title">Капітальний</span>
-                <span class="choice-sub">від 5 800 грн/м²</span>
-              </label>
-              <label class="choice-card">
-                <input type="radio" name="tier" value="turnkey" />
-                <span class="choice-title">Під ключ</span>
-                <span class="choice-sub">від 8 200 грн/м²</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="control-group">
-            <span class="group-label">4. Кількість санвузлів</span>
-            <div class="pill-row" role="radiogroup" aria-label="Кількість санвузлів">
-              <label class="pill-option">
-                <input type="radio" name="bathrooms" value="1" checked />
-                <span>1 санвузол</span>
-              </label>
-              <label class="pill-option">
-                <input type="radio" name="bathrooms" value="2" />
-                <span>2 санвузли (+42 000 грн)</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="control-group">
-            <span class="group-label">5. Додаткові роботи</span>
-            <div class="extras-grid">
-              <label class="extra-item">
-                <input type="checkbox" name="extras" value="demolition" data-label="Демонтаж і вивіз сміття" data-price="18000" />
-                <span class="extra-text">
-                  <strong>Демонтаж і вивіз сміття</strong>
-                  <small>+18 000 грн</small>
-                </span>
-              </label>
-
-              <label class="extra-item">
-                <input type="checkbox" name="extras" value="warmfloor" data-label="Тепла підлога" data-price="24000" />
-                <span class="extra-text">
-                  <strong>Тепла підлога (кухня + санвузол)</strong>
-                  <small>+24 000 грн</small>
-                </span>
-              </label>
-
-              <label class="extra-item">
-                <input type="checkbox" name="extras" value="ceiling" data-label="Натяжні стелі" data-price="21000" />
-                <span class="extra-text">
-                  <strong>Натяжні стелі по всій квартирі</strong>
-                  <small>+21 000 грн</small>
-                </span>
-              </label>
-
-              <label class="extra-item">
-                <input type="checkbox" name="extras" value="electric" data-label="Заміна електрики та щитка" data-price="32000" />
-                <span class="extra-text">
-                  <strong>Повна заміна електрики та щитка</strong>
-                  <small>+32 000 грн</small>
-                </span>
-              </label>
-            </div>
-          </div>
-        </section>
-
-        <aside class="summary-card" aria-label="Підсумок розрахунку">
-          <div class="summary-top">
-            <p class="summary-label">Орієнтовна вартість робіт</p>
-            <div class="price-range" id="priceRange">300 000 – 330 000 грн</div>
-            <p class="duration-text">Орієнтовний термін: <strong id="durationText">7 – 9 тижнів</strong></p>
-          </div>
-
-          <div class="breakdown">
-            <h3>Що увійшло в розрахунок</h3>
-            <ul id="breakdownList"></ul>
-          </div>
-
-          <form id="leadForm" class="lead-form" novalidate>
-            <p class="lead-title">Отримати детальний кошторис і зафіксувати ціну</p>
-            <div class="field">
-              <label for="leadName">Ім'я</label>
-              <input id="leadName" type="text" placeholder="Як до вас звертатися?" required />
-            </div>
-            <div class="field">
-              <label for="leadPhone">Телефон або @telegram</label>
-              <input id="leadPhone" type="tel" placeholder="+38 (0__) ___-__-__" required />
-            </div>
-            <button type="submit" class="submit-btn" id="leadSubmitBtn">Надіслати розрахунок у Telegram</button>
-            <p class="lead-error" id="leadError" role="alert" hidden></p>
-
-            <div class="tg-box" id="tgBox" hidden aria-live="polite">
-              <div class="tg-box-head">
-                <span class="tg-dot"></span>
-                <strong id="tgBoxTitle">Заявку надіслано</strong>
-              </div>
-              <pre id="tgBoxBody"></pre>
-            </div>
-          </form>
-        </aside>
+  <main>
+    <section class="hero-banner">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="hero-interior.jpg" alt="" width="1344" height="756" fetchpriority="high" />
+        <div class="hero-scrim"></div>
       </div>
-    </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Калькулятор ремонту квартир</p>
+          <h1>Дізнайтеся реальний бюджет ремонту до початку робіт</h1>
+          <p class="intro-sub">
+            Виставте площу, тип будинку та формат оздоблення — отримайте вилку вартості й термінів за хвилину, а готовий розрахунок надішліть виконробу в Telegram.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn-hero">Порахувати бюджет ↓</a>
+            <div class="hero-badges">
+              <span class="mono">20 – 200 м²</span>
+              <span>Фіксація ціни у кошторисі</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="calc-wrap" id="calculator">
+      <div class="container">
+        <div class="calc-layout">
+          <section class="controls-card" aria-label="Параметри ремонту">
+            <div class="control-group">
+              <div class="group-head">
+                <label for="areaInput">1. Площа квартири (м²)</label>
+                <div class="area-badge">
+                  <input id="areaInput" class="mono" type="number" min="20" max="200" value="54" aria-label="Площа в квадратних метрах" />
+                  <span>м²</span>
+                </div>
+              </div>
+              <input id="areaRange" type="range" min="20" max="200" step="1" value="54" aria-label="Повзунок площі" />
+              <div class="area-presets">
+                <button type="button" class="preset-btn" data-area="38">1К • 38 м²</button>
+                <button type="button" class="preset-btn" data-area="58">2К • 58 м²</button>
+                <button type="button" class="preset-btn" data-area="84">3К • 84 м²</button>
+                <button type="button" class="preset-btn" data-area="115">Будинок • 115 м²</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="group-label">2. Тип об'єкта</span>
+              <div class="seg-grid seg-2" role="radiogroup" aria-label="Тип об'єкта">
+                <label class="choice-card">
+                  <input type="radio" name="propertyType" value="newbuild" checked />
+                  <span class="choice-title">Новобудова</span>
+                  <span class="choice-sub">Чорнова або після забудовника</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="propertyType" value="secondary" />
+                  <span class="choice-title">Вторинне житло</span>
+                  <span class="choice-sub">Старий фонд (+12% підготовка)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="group-label">3. Формат ремонту</span>
+              <div class="seg-grid seg-3" role="radiogroup" aria-label="Формат ремонту">
+                <label class="choice-card">
+                  <input type="radio" name="tier" value="cosmetic" />
+                  <span class="choice-title">Косметичний</span>
+                  <span class="choice-price mono">від 3 400 грн/м²</span>
+                  <span class="choice-sub">Фарбування, шпалери, ламінат</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="tier" value="capital" checked />
+                  <span class="choice-title">Капітальний</span>
+                  <span class="choice-price mono">від 5 800 грн/м²</span>
+                  <span class="choice-sub">Штукатурка, стяжка, санвузол</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="tier" value="turnkey" />
+                  <span class="choice-title">Під ключ</span>
+                  <span class="choice-price mono">від 8 200 грн/м²</span>
+                  <span class="choice-sub">Повний цикл + прибирання</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="group-label">4. Кількість санвузлів</span>
+              <div class="pill-row" role="radiogroup" aria-label="Кількість санвузлів">
+                <label class="pill-option">
+                  <input type="radio" name="bathrooms" value="1" checked />
+                  <span>1 санвузол (у базі)</span>
+                </label>
+                <label class="pill-option">
+                  <input type="radio" name="bathrooms" value="2" />
+                  <span>2 санвузли (+42 000 грн)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="group-label">5. Додаткові роботи</span>
+              <div class="extras-grid">
+                <label class="extra-item">
+                  <input type="checkbox" name="extras" value="demolition" data-label="Демонтаж і вивіз сміття" data-price="18000" />
+                  <span class="extra-text">
+                    <strong>Демонтаж і вивіз сміття</strong>
+                    <small class="mono">+18 000 грн</small>
+                  </span>
+                </label>
+
+                <label class="extra-item">
+                  <input type="checkbox" name="extras" value="warmfloor" data-label="Тепла підлога" data-price="24000" />
+                  <span class="extra-text">
+                    <strong>Тепла підлога (кухня + санвузол)</strong>
+                    <small class="mono">+24 000 грн</small>
+                  </span>
+                </label>
+
+                <label class="extra-item">
+                  <input type="checkbox" name="extras" value="ceiling" data-label="Натяжні стелі" data-price="21000" />
+                  <span class="extra-text">
+                    <strong>Натяжні стелі по квартирі</strong>
+                    <small class="mono">+21 000 грн</small>
+                  </span>
+                </label>
+
+                <label class="extra-item">
+                  <input type="checkbox" name="extras" value="electric" data-label="Заміна електрики та щитка" data-price="32000" />
+                  <span class="extra-text">
+                    <strong>Заміна електрики та щитка</strong>
+                    <small class="mono">+32 000 грн</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <aside class="summary-card" aria-label="Підсумок розрахунку">
+            <div class="summary-top" aria-live="polite">
+              <p class="summary-label">Орієнтовна вартість робіт</p>
+              <div class="price-range mono" id="priceRange">300 000 – 330 000 грн</div>
+              <p class="duration-text">Орієнтовний термін: <strong class="mono" id="durationText">7 – 9 тижнів</strong></p>
+            </div>
+
+            <div class="breakdown">
+              <h2>Що увійшло в розрахунок</h2>
+              <ul id="breakdownList"></ul>
+            </div>
+
+            <form id="leadForm" class="lead-form" novalidate>
+              <p class="lead-title">Надіслати розрахунок майстру в Telegram</p>
+              <div class="field">
+                <label for="leadName">Ім'я</label>
+                <input id="leadName" type="text" placeholder="Як до вас звертатися?" required />
+              </div>
+              <div class="field">
+                <label for="leadPhone">Телефон або @telegram</label>
+                <input id="leadPhone" type="tel" placeholder="+38 (0__) ___-__-__" required />
+              </div>
+              <button type="submit" class="submit-btn" id="leadSubmitBtn">Надіслати розрахунок у Telegram</button>
+              <p class="lead-error" id="leadError" role="alert" hidden></p>
+
+              <div class="tg-box" id="tgBox" hidden aria-live="polite">
+                <div class="tg-box-head">
+                  <span class="tg-dot" aria-hidden="true"></span>
+                  <strong id="tgBoxTitle">Заявку надіслано</strong>
+                </div>
+                <pre id="tgBoxBody"></pre>
+              </div>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-section" id="process">
+      <div class="container">
+        <div class="steps-head">
+          <p class="eyebrow">Як ми працюємо</p>
+          <h2>Фіксований кошторис без прихованих доплат</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-item reveal-item">
+            <span class="step-num mono">01</span>
+            <h3>Безкоштовний замір</h3>
+            <p>Після заявки з калькулятора майстер уточнює деталі та виїжджає на об'єкт у зручний час.</p>
+          </article>
+          <article class="step-item reveal-item">
+            <span class="step-num mono">02</span>
+            <h3>Поетапна оплата</h3>
+            <p>Оплачуєте роботи частинами лише після приймання кожного завершеного етапу.</p>
+          </article>
+          <article class="step-item reveal-item">
+            <span class="step-num mono">03</span>
+            <h3>Фотозвіт щотижня</h3>
+            <p>Надсилаємо фото прихованих робіт (електрика, сантехніка, гідроізоляція) прямо в Telegram.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>© 2026 RemontCalc. Демо-кейс інтерактивного калькулятора з відправкою заявки в Telegram.</p>
+    <div class="container footer-inner">
+      <p>© 2026 RemontCalc. Демо-проєкт інтерактивного калькулятора з відправкою заявки в Telegram.</p>
+      <a href="#top">Догори ↑</a>
     </div>
   </footer>
+
+  <div class="mobile-sticky">
+    <div class="sticky-sum">
+      <span>Орієнтовно:</span>
+      <strong class="mono" id="stickyRange">300 000 – 330 000 грн</strong>
+    </div>
+    <a href="#leadForm" class="sticky-cta">Зафіксувати →</a>
+  </div>
 
   <script src="config.js"></script>
   <script src="app.js"></script>
