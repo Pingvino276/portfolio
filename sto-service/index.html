@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoPoint — СТО, діагностика та калькулятор вартості робіт</title>
+  <meta name="description" content="Автосервіс повного циклу: комп'ютерна діагностика, ТО, ходова та КПП. Онлайн-калькулятор вартості й запис на підйомник у Telegram." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+          </svg>
+        </span>
+        <span>AutoPoint <small>СТО</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Навігація">
+        <a href="#calculator">Калькулятор ТО</a>
+        <a href="#advantages">Переваги</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#calculator" class="btn btn-primary btn-sm">Записатися на СТО</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#calculator">Калькулятор ТО</a>
+      <a href="#advantages">Як працюємо</a>
+      <a href="#contacts">Адреса і графік</a>
+      <a href="#calculator" class="btn btn-primary">Розрахувати вартість</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Автосервіс • Діагностика • Ходова • КПП</p>
+          <h1>Дізнайтеся вартість ТО та забронюйте підйомник за 30 секунд</h1>
+          <p class="hero-sub">
+            Оберіть клас авто і потрібні роботи в калькуляторі нижче. Заявка з моделлю авто та вашим контактом одразу прилетить майстру в Telegram без очікування на лінії.
+          </p>
+          <div class="hero-cta">
+            <a href="#calculator" class="btn btn-primary">Порахувати ремонт</a>
+            <a href="#advantages" class="btn btn-outline">Чому обирають нас</a>
+          </div>
+          <dl class="hero-metrics">
+            <div>
+              <dt>6 місяців</dt>
+              <dd>Гарантія на виконані роботи</dd>
+            </div>
+            <div>
+              <dt>від 600 грн</dt>
+              <dd>Комп'ютерна діагностика</dd>
+            </div>
+            <div>
+              <dt>Пн – Сб</dt>
+              <dd>09:00 – 19:00 без черг</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-panel" aria-label="Швидкі сценарії запису">
+          <h2>Часті звернення</h2>
+          <p class="panel-note">Натисніть на пункт, щоб одразу підставити його у калькулятор:</p>
+          <div class="quick-picks">
+            <button type="button" class="quick-btn" data-work="oil">
+              <span>Планове ТО (масло + фільтри)</span>
+              <strong>від 850 грн →</strong>
+            </button>
+            <button type="button" class="quick-btn" data-work="suspension">
+              <span>Діагностика та ремонт ходової</span>
+              <strong>від 1 200 грн →</strong>
+            </button>
+            <button type="button" class="quick-btn" data-work="gearbox">
+              <span>Обслуговування АКПП / DSG</span>
+              <strong>від 1 500 грн →</strong>
+            </button>
+            <button type="button" class="quick-btn" data-work="diag">
+              <span>Комп'ютерна діагностика</span>
+              <strong>від 600 грн →</strong>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="calc-section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow eyebrow-dark">Онлайн-калькулятор СТО</p>
+          <h2>Розрахунок вартості робіт і запис на сервіс</h2>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-panel">
+            <div class="block">
+              <span class="block-title">1. Оберіть тип автомобіля</span>
+              <div class="car-types" role="radiogroup" aria-label="Тип автомобіля">
+                <label class="car-option">
+                  <input type="radio" name="carClass" value="sedan" data-coeff="1" data-label="Легкове авто" checked />
+                  <span class="car-name">Легкове авто</span>
+                  <span class="car-meta">Базова ставка ×1.0</span>
+                </label>
+                <label class="car-option">
+                  <input type="radio" name="carClass" value="suv" data-coeff="1.15" data-label="Кросовер / Позашляховик" />
+                  <span class="car-name">Кросовер / SUV</span>
+                  <span class="car-meta">Коефіцієнт ×1.15</span>
+                </label>
+                <label class="car-option">
+                  <input type="radio" name="carClass" value="bus" data-coeff="1.3" data-label="Мікроавтобус / Бус" />
+                  <span class="car-name">Мікроавтобус</span>
+                  <span class="car-meta">Коефіцієнт ×1.30</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="block">
+              <span class="block-title">2. Потрібні роботи</span>
+              <div class="works-grid">
+                <label class="work-item">
+                  <input type="checkbox" name="work" value="diag" data-label="Комп'ютерна діагностика" data-price="600" data-hours="0.5" checked />
+                  <span class="work-info">
+                    <strong>Комп'ютерна діагностика</strong>
+                    <small>від 600 грн • ~30 хв</small>
+                  </span>
+                </label>
+
+                <label class="work-item">
+                  <input type="checkbox" name="work" value="oil" data-label="Заміна масла та фільтрів (ТО)" data-price="850" data-hours="1" />
+                  <span class="work-info">
+                    <strong>Заміна масла та фільтрів (ТО)</strong>
+                    <small>від 850 грн • ~1 год</small>
+                  </span>
+                </label>
+
+                <label class="work-item">
+                  <input type="checkbox" name="work" value="suspension" data-label="Діагностика та ремонт ходової" data-price="1200" data-hours="2" />
+                  <span class="work-info">
+                    <strong>Діагностика та ремонт ходової</strong>
+                    <small>від 1 200 грн • ~2 год</small>
+                  </span>
+                </label>
+
+                <label class="work-item">
+                  <input type="checkbox" name="work" value="brakes" data-label="Заміна гальмівних колодок" data-price="700" data-hours="1" />
+                  <span class="work-info">
+                    <strong>Заміна гальмівних колодок</strong>
+                    <small>від 700 грн • ~1 год</small>
+                  </span>
+                </label>
+
+                <label class="work-item">
+                  <input type="checkbox" name="work" value="grm" data-label="Заміна комплекту ГРМ" data-price="3800" data-hours="4" />
+                  <span class="work-info">
+                    <strong>Заміна комплекту ГРМ</strong>
+                    <small>від 3 800 грн • ~4 год</small>
+                  </span>
+                </label>
+
+                <label class="work-item">
+                  <input type="checkbox" name="work" value="gearbox" data-label="Обслуговування АКПП / DSG" data-price="1500" data-hours="2" />
+                  <span class="work-info">
+                    <strong>Обслуговування АКПП / DSG</strong>
+                    <small>від 1 500 грн • ~2 год</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary-panel" aria-label="Підсумок та запис">
+            <div class="summary-head">
+              <span class="summary-caption">Орієнтовна вартість робіт (без запчастин)</span>
+              <div class="summary-total" id="totalPrice">від 600 грн</div>
+              <p class="summary-time">Орієнтовний час на сервісі: <strong id="totalHours">~0.5 год</strong></p>
+            </div>
+
+            <ul class="selected-list" id="selectedList"></ul>
+
+            <form id="stoForm" class="sto-form" novalidate>
+              <div class="field">
+                <label for="carModel">Марка, модель та рік авто</label>
+                <input id="carModel" type="text" placeholder="Наприклад, Skoda Octavia A7, 2016" required />
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="driverName">Ваше ім'я</label>
+                  <input id="driverName" type="text" placeholder="Олександр" required />
+                </div>
+                <div class="field">
+                  <label for="driverPhone">Телефон або @telegram</label>
+                  <input id="driverPhone" type="tel" placeholder="+38 (0__) ___-__-__" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="visitComment">Коли зручно заїхати / коментар</label>
+                <input id="visitComment" type="text" placeholder="Завтра після 14:00, стукіт спереду" />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full" id="stoSubmitBtn">Записатися в Telegram</button>
+              <p class="form-error" id="stoError" role="alert" hidden></p>
+
+              <div class="tg-preview" id="tgPreview" hidden aria-live="polite">
+                <div class="tg-head">
+                  <span class="tg-dot"></span>
+                  <strong id="tgTitle">Заявку сформовано</strong>
+                </div>
+                <pre id="tgBody"></pre>
+              </div>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="adv-section" id="advantages">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow eyebrow-dark">Як ми працюємо</p>
+          <h2>Без несподіваних доплат після ремонту</h2>
+        </div>
+
+        <div class="adv-grid">
+          <article class="adv-card">
+            <span class="adv-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
+            <h3>Погодження ціни до початку робіт</h3>
+            <p>Після огляду на підйомнику озвучуємо точний кошторис по роботі та запчастинах, і тільки потім починаємо ремонт.</p>
+          </article>
+
+          <article class="adv-card">
+            <span class="adv-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+            </span>
+            <h3>Фото та відеозвіт у месенджер</h3>
+            <p>Показуємо зношені деталі та процес заміни у Telegram або Viber, щоб ви точно знали, за що платите.</p>
+          </article>
+
+          <article class="adv-card">
+            <span class="adv-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </span>
+            <h3>Заїзд точно на заброньований час</h3>
+            <p>Заявки з сайту одразу потрапляють майстру-приймальнику, тож підйомник чекає на ваше авто вчасно.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container footer-inner">
+      <div>
+        <strong>AutoPoint СТО</strong>
+        <p>Пн – Сб: 09:00 – 19:00 • Демо-сайт автосервісу з калькулятором та заявками в Telegram.</p>
+      </div>
+      <a href="#top">Догори ↑</a>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
